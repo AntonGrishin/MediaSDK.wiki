@@ -15,6 +15,7 @@ export PKG_CONFIG_PATH=/path/to/msdk/lib/pkgconfig
 ### Get ffmpeg sources
 ```
 git clone github.com/ffmpeg/ffmpeg
+cd ffmpeg
 ```
 
 ### Configure and build FFmpeg install
