@@ -56,7 +56,7 @@ Also note on: `-vf hwupload=extra_hw_frames=64,format=qsv`, this ensure that MFX
 Error initializing output stream 0:0 -- Error while opening encoder for output stream #0:0 - maybe incorrect parameters such as bit_rate, rate, width or height
 Conversion failed!
 ```
-The extra argument `extra_hw_frames=64` passed to `hwupload` has to do with the MFX runtime requiring a fixed frame pool size to be per-allocated.
+The extra argument `extra_hw_frames=64` passed to `hwupload` has to do with the MFX runtime requiring a fixed frame pool size to be per-allocated. For more details you can also read [Advanced Video options](http://www.ffmpeg.org/ffmpeg.html#Advanced-Video-options) on FFmpeg wiki.
 ### Decode 
 H264 video decode and save as raw file
 ```
