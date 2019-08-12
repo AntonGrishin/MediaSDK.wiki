@@ -32,3 +32,38 @@ make
 ```
 make install
 ```
+
+## Usage examples
+
+### Encode
+Encode a 10 frames of 720p raw input as H264 with 5Mbps using VBR mode:
+```
+ffmpeg -loglevel debug -init_hw_device qsv=hw -filter_hw_device hw -f rawvideo -pix_fmt yuv420p -s:v 720x480 -i stream720x480.yuv -vf hwupload=extra_hw_frames=64,format=qsv -c:v h264_qsv -b:v 5M -frames:v 10 -y ./output.mp4
+```
+Lets analyze cmd in more details:
+with `-loglevel debug` FFmpeg provides more logs in cmds.
+`-init_hw_device qsv=hw` initialized mfx session and mapped as available to filters such as `hwupload` (`-filter_hw_device hw`).
+
+Also note on: `-vf hwupload=extra_hw_frames=64,format=qsv`, this ensure that MFX runtime receives supported pixel format. Without this init failure and you get output something like this:
+```
+[h264_qsv @ 0x55ddc5d21a40] Selected ratecontrol mode is unsupported
+[h264_qsv @ 0x55ddc5d21a40] Low power mode is unsupported
+[h264_qsv @ 0x55ddc5d21a40] Current frame rate is unsupported
+[h264_qsv @ 0x55ddc5d21a40] Current picture structure is unsupported
+[h264_qsv @ 0x55ddc5d21a40] Current resolution is unsupported
+[h264_qsv @ 0x55ddc5d21a40] Current pixel format is unsupported
+[h264_qsv @ 0x55ddc5d21a40] some encoding parameters are not supported by the QSV runtime. Please double check the input parameters.
+Error initializing output stream 0:0 -- Error while opening encoder for output stream #0:0 - maybe incorrect parameters such as bit_rate, rate, width or height
+Conversion failed!
+```
+The extra argument `extra_hw_frames=64` passed to `hwupload` has to do with the MFX runtime requiring a fixed frame pool size to be per-allocated.
+### Decode 
+H264 video decode and save as raw file
+```
+ffmpeg -hwaccel qsv -c:v h264_qsv -i h264_stream720x480.mp4 -vf hwdownload,format=nv12 -pix_fmt yuv420p stream720x480.yuv
+```
+### Transcode
+H264 decode && H265 encode with 5Mbps using VBR
+```
+ffmpeg -hwaccel qsv -c:v h264_qsv -i h264_stream720x480.mp4 -c:v hevc_qsv -b:v 5M h265_output.hevc
+```
