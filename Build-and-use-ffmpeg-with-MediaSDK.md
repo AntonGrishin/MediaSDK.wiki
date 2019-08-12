@@ -67,3 +67,21 @@ H264 decode && H265 encode with 5Mbps using VBR
 ```
 ffmpeg -hwaccel qsv -c:v h264_qsv -i h264_stream720x480.mp4 -c:v hevc_qsv -b:v 5M h265_output.hevc
 ```
+
+## Possible troubleshouting
+### ERROR: libmfx not found
+Usually it happens, if you forgot to specify pkg-config path (`/opt/intel/mediasdk/lib/pkgconfig` by default):
+```
+export PKG_CONFIG_PATH=/path/to/mediasdk/lib/pkgconfig
+```
+### QSV requires a fixed frame pool size
+It happens, if you forgot to specify `extra_hw_frames=64` (where 64 is pool size) in cmd `-vf hwupload=extra_hw_frames=64,format=qsv`
+
+```
+[AVHWFramesContext @ 0x55ed5ffce240] QSV requires a fixed frame pool size
+[AVHWFramesContext @ 0x55ed5ffce240] Error creating an internal frame pool
+[Parsed_hwupload_0 @ 0x55ed5ffc9c00] Failed to configure output pad on Parsed_hwupload_0
+Error reinitializing filters!
+Failed to inject frame into filter network: Invalid argument
+Error while processing the decoded data for stream #0:0
+```
