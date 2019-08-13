@@ -77,7 +77,7 @@ For more details you can also read [Advanced Video options](http://www.ffmpeg.or
 
 ## Possible troubleshouting
 ### ERROR: libmfx not found
-Usually it happens, if you forgot to specify pkg-config path (default: for manual build is `/opt/intel/mediasdk/lib/pkgconfig`, and for apt-get is `/usr/lib/x86_64-linux-gnu/pkgconfig` ):
+Usually it happens, if you forgot to specify pkg-config path (default for manual build is `/opt/intel/mediasdk/lib/pkgconfig`, and for apt-get is `/usr/lib/x86_64-linux-gnu/pkgconfig` ):
 ```
 export PKG_CONFIG_PATH=/path/to/mediasdk/lib/pkgconfig
 ```
