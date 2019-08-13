@@ -7,7 +7,7 @@ You can get it in two ways:
 * Build from sources:
   * [Intel Media Driver for VAAPI (aka iHD)](https://github.com/intel/media-driver) ([gmmlib](https://github.com/intel/gmmlib) and [LibVA](https://github.com/intel/libva) required)
   * [Intel Media SDK](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Build-Media-SDK-on-Ubuntu)
-* Starting from Ubuntu 19.04 [Intel media stack components are available for installation via apt-get](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu).
+* Starting from Ubuntu 19.04 [Intel media stack components are available for installation via apt-get](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu) (need to install development environment).
 
 After complete above guides, do not forget to export environment variables:
 ```
@@ -77,7 +77,7 @@ For more details you can also read [Advanced Video options](http://www.ffmpeg.or
 
 ## Possible troubleshouting
 ### ERROR: libmfx not found
-Usually it happens, if you forgot to specify pkg-config path (`/opt/intel/mediasdk/lib/pkgconfig` by default):
+Usually it happens, if you forgot to specify pkg-config path (default: for manual build is `/opt/intel/mediasdk/lib/pkgconfig`, and for apt-get is `/usr/lib/x86_64-linux-gnu/pkgconfig` ):
 ```
 export PKG_CONFIG_PATH=/path/to/mediasdk/lib/pkgconfig
 ```
