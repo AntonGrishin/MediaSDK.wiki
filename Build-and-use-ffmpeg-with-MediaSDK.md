@@ -2,11 +2,11 @@ _This build documentation was tested under clear Ubuntu 18.04 (with gcc-7.4.0) b
 //TODO: testing with apt-get on ubuntu 19.04
 ## Prepare environment and dependencies
 ### Install all required common packages:
-* [Intel Media Driver for VAAPI (aka iHD)](https://github.com/intel/media-driver) (gmmlib and libva required)
-* [Intel Media SDK](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Build-Media-SDK-on-Ubuntu)
 
 You can get it in two ways:
-* Build from sources by instructions above
+* Build from sources:
+  * [Intel Media Driver for VAAPI (aka iHD)](https://github.com/intel/media-driver) (gmmlib and libva required)
+  * [Intel Media SDK](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Build-Media-SDK-on-Ubuntu)
 * Starting from Ubuntu 19.04 [Intel media stack components are available for installation via apt-get](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu).
 
 After complete above guides, do not forget to export environment variables:
