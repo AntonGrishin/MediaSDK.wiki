@@ -7,7 +7,10 @@ You can get it in two ways:
 * Build from sources:
   * [Intel Media Driver for VAAPI (aka iHD)](https://github.com/intel/media-driver) ([gmmlib](https://github.com/intel/gmmlib) and [LibVA](https://github.com/intel/libva) required)
   * [Intel Media SDK](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Build-Media-SDK-on-Ubuntu)
-* Starting from Ubuntu 19.04 [Intel media stack components are available for installation via apt-get](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu) (Note: need to install development environment).
+* Starting from Ubuntu 19.04 [Intel media stack components are available for installation via apt-get](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu).
+  ```
+  sudo apt-get install libva-dev libmfx-dev intel-media-va-driver-non-free
+  ```
 
 After complete above guides, do not forget to export environment variables:
 ```
