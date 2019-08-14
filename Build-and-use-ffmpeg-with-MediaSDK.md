@@ -93,7 +93,7 @@ ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264 \
 ```
 ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264 \
        -filter_complex "split=2[s1][s2]; [s1]scale_qsv=1280:720[o1]; \
-                         [s2]vpp_qsv=framerate=60[o2]" \
+                        [s2]vpp_qsv=framerate=60[o2]" \
        -map [o1] -c:v h264_qsv -b:v 5M 5M.mp4 \
        -map [o2] -c:v h264_qsv -b:v 4M 4M60FPS.h264
 ```
