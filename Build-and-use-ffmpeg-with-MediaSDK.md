@@ -7,18 +7,20 @@ You can get it in two ways:
 * Build from sources:
   * [Intel Media Driver for VAAPI (aka iHD)](https://github.com/intel/media-driver) ([gmmlib](https://github.com/intel/gmmlib) and [LibVA](https://github.com/intel/libva) required)
   * [Intel Media SDK](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Build-Media-SDK-on-Ubuntu)
+   
+  do not forget to export environment variables:
+  ```
+  export LIBVA_DRIVERS_PATH=/path/to/iHD_driver
+  export LIBVA_DRIVER_NAME=iHD
+  export LD_LIBRARY_PATH=/path/to/msdk/lib
+  export PKG_CONFIG_PATH=/path/to/msdk/lib/pkgconfig
+  ```
 * Starting from Ubuntu 19.04 [Intel media stack components are available for installation via apt-get](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu).
   ```
   sudo apt-get install libva-dev libmfx-dev intel-media-va-driver-non-free
+  export LIBVA_DRIVER_NAME=iHD
   ```
-
-After complete above guides, do not forget to export environment variables:
-```
-export LIBVA_DRIVERS_PATH=/path/to/iHD_driver
-export LIBVA_DRIVER_NAME=iHD
-export LD_LIBRARY_PATH=/path/to/msdk/lib
-export PKG_CONFIG_PATH=/path/to/msdk/lib/pkgconfig
-```
+  
 ## Build FFmpeg
 ### Get ffmpeg sources
 ```
@@ -27,14 +29,16 @@ cd ffmpeg
 ```
 
 ### Configure and build FFmpeg install
-Configure ffmpeg for use with vaapi and MediaSDK
+Configure ffmpeg for use with vaapi and MediaSDK. Main key is `--enable-libmfx`
 ```
 ./configure --arch=x86_64 --disable-yasm --enable-vaapi --enable-libmfx
 make
 ```
 Or if you need a debug version of ffmpeg you can try
 ```
-./configure --arch=x86_64 --disable-yasm --enable-vaapi --enable-libmfx --enable-debug=3 --disable-stripping --extra-cflags=-gstabs+ --disable-optimizations
+./configure --arch=x86_64 --disable-yasm --enable-vaapi --enable-libmfx \
+            --enable-debug=3 --disable-stripping --extra-cflags=-gstabs+ \
+            --disable-optimizations
 make
 ```
 ### If you want to install FFmpeg on you machine:
@@ -43,11 +47,23 @@ make install
 ```
 
 ## Usage examples
-
+Download stream:
+```
+wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
+```
+### Decode 
+H264 video decode and save as raw file
+```
+ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264 \
+       -vf hwdownload,format=nv12 -pix_fmt yuv420p AUD_MW.yuv
+```
 ### Encode
 Encode a 10 frames of 720p raw input as H264 with 5Mbps using VBR mode:
 ```
-ffmpeg -loglevel debug -init_hw_device qsv=hw -filter_hw_device hw -f rawvideo -pix_fmt yuv420p -s:v 720x480 -i stream720x480.yuv -vf hwupload=extra_hw_frames=64,format=qsv -c:v h264_qsv -b:v 5M -frames:v 10 -y ./output.mp4
+ffmpeg -loglevel debug -init_hw_device qsv=hw \
+       -filter_hw_device hw -f rawvideo -pix_fmt yuv420p \
+       -s:v 176x144 -i AUD_MW.yuv -vf hwupload=extra_hw_frames=64,format=qsv \
+       -c:v h264_qsv -b:v 5M -frames:v 10 -y ./AUD_MW_E.h264
 ```
 Lets analyze cmd in more details:
 with `-loglevel debug` FFmpeg provides more logs in cmds.
@@ -66,21 +82,26 @@ Error initializing output stream 0:0 -- Error while opening encoder for output s
 Conversion failed!
 ```
 The extra argument `extra_hw_frames=64` passed to `hwupload` has to do with the MFX runtime requiring a fixed frame pool size to be per-allocated.
-### Decode 
-H264 video decode and save as raw file
-```
-ffmpeg -hwaccel qsv -c:v h264_qsv -i h264_stream720x480.mp4 -vf hwdownload,format=nv12 -pix_fmt yuv420p stream720x480.yuv
-```
+
 ### Transcode
 H264 decode && H265 encode with 5Mbps using VBR
 ```
-ffmpeg -hwaccel qsv -c:v h264_qsv -i h264_stream720x480.mp4 -c:v hevc_qsv -b:v 5M h265_output.hevc
+ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264 \
+       -c:v hevc_qsv -b:v 5M AUD_MW_E.hevc
+```
+1:N transcoding
+```
+ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264 \
+       -filter_complex "split=2[s1][s2]; [s1]scale_qsv=1280:720[o1]; \
+                         [s2]vpp_qsv=framerate=60[o2]" \
+       -map [o1] -c:v h264_qsv -b:v 5M 5M.mp4 \
+       -map [o2] -c:v h264_qsv -b:v 4M 4M60FPS.h264
 ```
 For more details you can also read [Advanced Video options](http://www.ffmpeg.org/ffmpeg.html#Advanced-Video-options) on FFmpeg wiki.
 
 ## Possible troubleshouting
 ### ERROR: libmfx not found
-Usually it happens, if you forgot to specify pkg-config path (default for manual build is `/opt/intel/mediasdk/lib/pkgconfig`, and for apt-get is `/usr/lib/x86_64-linux-gnu/pkgconfig` ):
+Usually it happens, if you forgot to specify pkg-config path (default for manual build is `/opt/intel/mediasdk/lib/pkgconfig`, and for apt-get is `/usr/lib/x86_64-linux-gnu/pkgconfig`):
 ```
 export PKG_CONFIG_PATH=/path/to/mediasdk/lib/pkgconfig
 ```
