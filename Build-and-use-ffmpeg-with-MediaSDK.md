@@ -36,7 +36,7 @@ make
 ```
 Or if you need a debug version of ffmpeg you can try
 ```
-./configure --arch=x86_64 --disable-yasm --enable-vaapi --enable-libmfx \
+./configure --arch=x86_64 --disable-yasm --enable-vaapi --enable-libmfx  \
             --enable-debug=3 --disable-stripping --extra-cflags=-gstabs+ \
             --disable-optimizations
 make
@@ -54,16 +54,19 @@ wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
 ### Decode 
 H264 video decode and save as raw file
 ```
-ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264 \
-       -vf hwdownload,format=nv12 -pix_fmt yuv420p AUD_MW.yuv
+ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264  \
+       -vf hwdownload,format=nv12 -pix_fmt yuv420p \
+       AUD_MW.yuv
 ```
 ### Encode
 Encode a 10 frames of 720p raw input as H264 with 5Mbps using VBR mode:
 ```
-ffmpeg -loglevel debug -init_hw_device qsv=hw \
-       -filter_hw_device hw -f rawvideo -pix_fmt yuv420p \
-       -s:v 176x144 -i AUD_MW.yuv -vf hwupload=extra_hw_frames=64,format=qsv \
-       -c:v h264_qsv -b:v 5M -frames:v 10 -y ./AUD_MW_E.h264
+ffmpeg -loglevel debug -init_hw_device qsv=hw     \
+       -filter_hw_device hw -f rawvideo -pix_fmt  \
+       yuv420p -s:v 176x144 -i AUD_MW.yuv -vf     \
+       hwupload=extra_hw_frames=64,format=qsv     \
+       -c:v h264_qsv -b:v 5M -frames:v 10         \
+       -y ./AUD_MW_E.h264
 ```
 Lets analyze cmd in more details:
 with `-loglevel debug` FFmpeg provides more logs in cmds.
@@ -91,10 +94,11 @@ ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264 \
 ```
 1:N transcoding
 ```
-ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264 \
-       -filter_complex "split=2[s1][s2]; [s1]scale_qsv=1280:720[o1]; \
+ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264     \
+       -filter_complex "split=2[s1][s2];              \
+                        [s1]scale_qsv=1280:720[o1];   \
                         [s2]vpp_qsv=framerate=60[o2]" \
-       -map [o1] -c:v h264_qsv -b:v 5M 5M.mp4 \
+       -map [o1] -c:v h264_qsv -b:v 5M 5M.mp4         \
        -map [o2] -c:v h264_qsv -b:v 4M 4M60FPS.h264
 ```
 For more details you can also read [Advanced Video options](http://www.ffmpeg.org/ffmpeg.html#Advanced-Video-options) on FFmpeg wiki.
