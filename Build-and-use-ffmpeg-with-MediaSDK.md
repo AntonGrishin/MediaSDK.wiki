@@ -15,7 +15,7 @@ You can get it in two ways:
   export LD_LIBRARY_PATH=/path/to/msdk/lib
   export PKG_CONFIG_PATH=/path/to/msdk/lib/pkgconfig
   ```
-* Starting from Ubuntu 19.04 [Intel media stack components are available for installation via apt-get](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu).
+* Starting from Ubuntu 19.04 Intel media stack components are available for installation via apt-get (see: [Intel media stack on Ubuntu](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu)).
   ```
   sudo apt-get install libva-dev libmfx-dev intel-media-va-driver-non-free
   export LIBVA_DRIVER_NAME=iHD
