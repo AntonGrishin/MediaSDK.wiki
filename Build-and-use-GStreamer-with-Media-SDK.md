@@ -105,9 +105,11 @@ msdk:  msdkh264dec: Intel MSDK H264 decoder
 GStreamer has built-in debug facilities contolled by --gst-debug-level=* option.
 
 Debug levels:
-* 0 - no logging
-* 7 - maximum level
-
+ * 0 - no logging
+ * 7 - maximum level
+```
+gst-launch-1.0 --gst-debug-no-color --gst-debug-level=7 filesrc location=in.file ! filesink location=out.file
+```
 ### Download stream
 ```
 wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
