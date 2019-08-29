@@ -61,6 +61,6 @@
  ```
 
 ## Useful links
- * [FFmpeg Capturing your Desktop](https://trac.ffmpeg.org/wiki/Capture/Desktop)
+ * [FFmpeg: Capturing your Desktop](https://trac.ffmpeg.org/wiki/Capture/Desktop)
    * [#X11grab](https://ffmpeg.org/ffmpeg-devices.html#x11grab) 
  * [Getting started with nginx RTMP](https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp)
