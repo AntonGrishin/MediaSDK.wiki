@@ -26,14 +26,17 @@ _This documentation was tested under clear Ubuntu 18.04 and Ubuntu 19.04 but it 
                             live on;
                             record off;
                             meta copy;
-                            exec /usr/local/bin/ffmpeg -hwaccel qsv -hwaccel_device /dev/dri/renderD128
-                             -c:v h264_qsv -i rtmp://localhost:1935/$app/$name
-                            -map 0 -c:v h264_qsv -profile:v baseline -preset medium -g 50 -bf 1
-                            -async_depth 1 -b:v 1000K -maxrate 1000K -minrate 1000K -f flv -c:a copy
-                            -f flv rtmp://localhost:1935/$app_output/$name_1000
-                            -map 0 -c:v h264_qsv -profile:v baseline -preset medium -g 50 -bf 1
-                            -async_depth 1 -b:v 2000K -maxrate 2000K -minrate 2000K -f flv -c:a copy
-                            -f flv rtmp://localhost:1935/$app_output/$name_2000;
+                            exec /usr/local/bin/ffmpeg -hwaccel qsv 
+                            -hwaccel_device /dev/dri/renderD128
+                            -c:v h264_qsv -i rtmp://localhost:1935/$app/$name
+                            -map 0 -c:v h264_qsv -profile:v baseline
+                            -preset medium -g 50 -bf 1 -async_depth 1
+                            -b:v 1000K -maxrate 1000K -minrate 1000K -f flv
+                            -c:a copy -f flv rtmp://localhost:1935/$app_output/$name_1000
+                            -map 0 -c:v h264_qsv -profile:v baseline
+                            -preset medium -g 50 -bf 1 -async_depth 1
+                            -b:v 2000K -maxrate 2000K -minrate 2000K -f flv
+                            -c:a copy -f flv rtmp://localhost:1935/$app_output/$name_2000;
                     }
     
                     application live_output
