@@ -48,9 +48,9 @@ _This documentation was tested under clear Ubuntu 18.04 and Ubuntu 19.04 but it 
     }
     ```
    * Add nginx user to video group
-    ```
-    usermod -aG video www-data
-    ```
+     ```
+     usermod -aG video www-data
+     ```
    * Restart nginx server
      ```
      systemctl restart nginx.service
