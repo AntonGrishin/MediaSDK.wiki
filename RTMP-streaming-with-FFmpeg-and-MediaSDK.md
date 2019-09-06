@@ -47,15 +47,19 @@ _This documentation was tested under clear Ubuntu 18.04 and Ubuntu 19.04 but it 
             }
     }
     ```
-
+   * Add nginx user to video group
+    ```
+    usermod -aG video www-data
+    ```
    * Restart nginx server
      ```
      systemctl restart nginx.service
      ```
+
 ## Usage examples
  Use [x11grab](https://ffmpeg.org/ffmpeg-devices.html#x11grab) device as input.
  ```
-  ffmpeg -init_hw_device qsv=hw -filter_hw_device hw       \
+ ffmpeg -init_hw_device qsv=hw -filter_hw_device hw       \
     -video_size 1920x1080 -f x11grab -framerate 30         \
     -i :0.0+0,0 -vf hwupload=extra_hw_frames=64,format=qsv \
     -c:v h264_qsv -f flv rtmp://localhost/live/msdk
