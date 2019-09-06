@@ -1,3 +1,5 @@
+_This documentation was tested under clear Ubuntu 18.04 and Ubuntu 19.04 but it should work on another OS distributions._
+
 ## Prepare environment and dependencies
 ### Install all required common packages:
 
