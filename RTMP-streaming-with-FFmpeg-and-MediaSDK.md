@@ -6,7 +6,7 @@ _This documentation was tested under clear Ubuntu 18.04 and Ubuntu 19.04 but it 
 * Complete guide ["Build and use ffmpeg with MediaSDK"](https://github.com/Intel-Media-SDK/MediaSDK/wiki/Build-and-use-ffmpeg-with-MediaSDK).
 * Install packages for create local server
   ```
-   sudo apt install nginx libnginx-mod-rtmp
+  sudo apt install nginx libnginx-mod-rtmp
   ```
 
 * Configure nginx server for use with ffmpeg:
