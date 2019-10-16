@@ -24,7 +24,6 @@ For simple check which of the renders vendored by Intel you can call:
 ```
 LIBVA_DRIVER_NAME=iHD LIBVA_DRIVERS_PATH=/opt/intel/mediasdk/lib64 \
 /opt/intel/mediasdk/bin/vainfo --display drm --device /dev/dri/renderD128
-
 ```
 
 In good case (`renderD128 == Intel GPU`) you must got something like:
@@ -70,7 +69,6 @@ vainfo: Supported profile and entrypoints
       VAProfileHEVCMain10             :	VAEntrypointEncSlice
       VAProfileVP9Profile0            :	VAEntrypointVLD
       VAProfileVP9Profile2            :	VAEntrypointVLD
-
 ```
 
 In another case:
@@ -96,7 +94,7 @@ vaInitialize failed with error code 18 (invalid parameter),exit
 
 Render node should choose on application side. By default sample tools would like to call card0 (renderD128). So if you system have a non-Intel VGA controller as the first \(primary\), sample may not function properly.
 
-Currently (16 oct 2019), functionality for choose necessary adapter is WIP, but #1566 may shed some light on the topic.
+Currently (16 oct 2019), functionality for choose necessary adapter is WIP, but [MediaSDK#1566](https://github.com/Intel-Media-SDK/MediaSDK/pull/1566) may shed some light on the topic.
 
 To workaround this issue you can swap names of DRI device files:
 
