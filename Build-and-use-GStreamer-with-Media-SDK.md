@@ -27,7 +27,7 @@ Currently (on 23 Aug 2019) GStreamer package which installs via apt-get does not
 
 For build gstreamer uses `meson` and `ninja` packages.
 
-You can get meson through your package manager or using
+You can get `meson` through your package manager or using
 ```
 pip3 install --user meson
 ```
