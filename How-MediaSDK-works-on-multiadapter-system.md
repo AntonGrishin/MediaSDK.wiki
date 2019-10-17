@@ -22,7 +22,7 @@ by-path  card0  card1  renderD128  renderD129
 
 For simple check which of the renders vendored by Intel you can call:
 ```
-LIBVA_DRIVER_NAME=iHD LIBVA_DRIVERS_PATH=/opt/intel/mediasdk/lib64 \
+sudo LIBVA_DRIVER_NAME=iHD LIBVA_DRIVERS_PATH=/opt/intel/mediasdk/lib64 \
 /opt/intel/mediasdk/bin/vainfo --display drm --device /dev/dri/renderD128
 ```
 
