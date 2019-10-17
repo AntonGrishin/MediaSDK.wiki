@@ -5,8 +5,7 @@
 This wiki-page describe how to work with Media SDK on multiadapter system.
 
 ### Introduction
-
-You can check count of GPU`s on your system by:
+If you not sure that you have multi-GPU system, you can check this:
 
 ```
 lspci -mnn | grep 0300
