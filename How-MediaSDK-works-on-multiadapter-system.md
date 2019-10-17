@@ -26,7 +26,7 @@ sudo LIBVA_DRIVER_NAME=iHD LIBVA_DRIVERS_PATH=/opt/intel/mediasdk/lib64 \
 /opt/intel/mediasdk/bin/vainfo --display drm --device /dev/dri/renderD128
 ```
 
-In good case (`renderD128 == Intel GPU`) you must got something like:
+In good case (`renderD128 is Intel GPU`) you must got something like:
 ```
 libva info: VA-API version 1.4.1
 libva info: va_getDriverName() returns 0
