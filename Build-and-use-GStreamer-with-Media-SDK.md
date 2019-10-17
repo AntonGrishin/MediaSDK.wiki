@@ -152,8 +152,8 @@ gst-launch-1.0 \
 ```
 
 ## Deprecated build method
-Since GStreamer `1.17.x development series` it uses `meson` for build, but before it used autotool:
-
+Since GStreamer `1.17.x development series` removed `autotools` support and switched to `meson`.
+This section contains information how-to build Gstreamer with `autotools`.
 ### Build Gstreamer
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
