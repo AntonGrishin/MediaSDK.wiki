@@ -5,10 +5,11 @@
 This wiki-page describe how to work with Media SDK on multiadapter system.
 
 ### Introduction
-If you not sure that you have multi-GPU system, you can check this:
+If you are not sure that you have multi-GPU system, you can check this:
 
 ```
 lspci -mnn | grep 0300
+
 00:02.0 "VGA compatible controller [0300]" "Intel Corporation [8086]" "HD Graphics 630 [5912]" -r04 "ASRock Incorporation [1849]" "HD Graphics 630 [5912]"
 01:00.0 "VGA compatible controller [0300]" "NVIDIA Corporation [10de]" "GP104 [GeForce GTX 1080] [1b80]" -ra1 "eVga.com. Corp. [3842]" "GP104 [GeForce GTX 1080] [5180]"
 ```
