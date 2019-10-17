@@ -24,6 +24,7 @@ You can get it in two ways:
 ## Install Gstreamer & plugins
 
 Currently (on 23 Aug 2019) GStreamer package which installs via apt-get does not contain msdk plugin, so we need to build & install this from sources. 
+
 For build gstreamer uses `meson` and `ninja` packages.
 
 You can get meson through your package manager or using
