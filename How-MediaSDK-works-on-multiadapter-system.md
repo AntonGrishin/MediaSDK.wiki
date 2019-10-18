@@ -92,18 +92,9 @@ vaInitialize failed with error code 18 (invalid parameter),exit
 
 ### Samples
 
-Render node should choose on application side. By default sample tools would like to call card0 (renderD128). So if you system have a non-Intel VGA controller as the first \(primary\), sample may not function properly.
+Render node should choose on application side. By default sample tools would like to find first Intel adapter, so you should have no problems, but you not be able to choose adapter.
 
 Currently (16 oct 2019), functionality for choose necessary adapter is WIP, but [MediaSDK#1566](https://github.com/Intel-Media-SDK/MediaSDK/pull/1566) may shed some light on the topic.
-
-To workaround this issue you can swap names of DRI device files:
-
-```
-cd /dev/dri && mv card0 tmp && mv card1 card0 && mv tmp card1
-```
-
-and do the same for the files `renderD128/129`
-
 
 ### FFmpeg
 
