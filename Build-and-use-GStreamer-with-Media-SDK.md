@@ -159,7 +159,7 @@ This section contains information how-to build Gstreamer with `autotools`.
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
-./autogen.sh
+./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu
 make
 sudo make install
 ```
@@ -168,7 +168,7 @@ sudo make install
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gst-plugins-base
 cd gst-plugins-base
-./autogen.sh
+./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu
 make
 sudo make install
 ```
@@ -177,7 +177,7 @@ sudo make install
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad
 cd gst-plugins-bad
-./autogen.sh
+./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu
 make
 sudo make install
 ```
